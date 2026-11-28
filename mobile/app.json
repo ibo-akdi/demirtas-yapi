@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Demirtaş Saha",
+    "slug": "demirtas-saha",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": { "image": "./assets/icon.png", "resizeMode": "contain", "backgroundColor": "#1c1917" },
+    "android": {
+      "package": "com.demirtas.saha",
+      "versionCode": 1,
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#c2410c" },
+      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE"]
+    },
+    "extra": {
+      "apiUrl": "https://demirtas.alwaysdata.net"
+    }
+  }
+}
