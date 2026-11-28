@@ -1,7 +1,7 @@
 # Veri Aktarım Raporu
 
 - Kaynak dosya: `demirtas_eski_kayitlar.xlsx` (SHA-256 `3b98024832c7d2e1…`)
-- Çalıştırma: #1, 2026-11-28 13:47:38
+- Çalıştırma: #1, 2026-11-28 14:09:17
 - Açılış tarihi: 31.12.2025 (Excel notu: "Bakiyeler 31.12.2025 itibarıyladır")
 
 ## Özet

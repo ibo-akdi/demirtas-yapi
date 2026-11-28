@@ -57,7 +57,7 @@ foreach ($users as [$u, $name, $role]) {
 }
 $defaults = [
     'company_title' => 'Demirtaş Yapı Market İnşaat Malzemeleri Tic. Ltd. Şti.',
-    'company_vkn' => '2950000005',
+    'company_vkn' => '2950000007',
     'company_tax_office' => 'Sivas Kale',
     'company_address' => 'Organize Sanayi Bölgesi 3. Cadde No:12',
     'company_district' => 'Merkez',

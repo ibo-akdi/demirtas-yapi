@@ -236,7 +236,10 @@ CREATE TABLE IF NOT EXISTS order_lines (
   unit_price DECIMAL(15,4) NOT NULL,         -- satış birimi başına, KDV hariç
   discount_rate DECIMAL(5,2) NOT NULL DEFAULT 0,
   vat_rate DECIMAL(5,2) NOT NULL,
+  line_net DECIMAL(15,2) NOT NULL DEFAULT 0,     -- genel iskonto sonrası matrah
+  line_total DECIMAL(15,2) NOT NULL DEFAULT 0,   -- KDV dahil satır tutarı (risk hesabı için)
   shipped_qty_base DECIMAL(15,3) NOT NULL DEFAULT 0,
+  invoiced_qty_base DECIMAL(15,3) NOT NULL DEFAULT 0,
   CONSTRAINT fk_ol_ord FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   CONSTRAINT fk_ol_prod FOREIGN KEY (product_id) REFERENCES products(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_turkish_ci;
