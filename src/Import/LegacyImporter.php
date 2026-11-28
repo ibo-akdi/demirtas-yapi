@@ -414,6 +414,10 @@ final class LegacyImporter
         if ($existing) {
             Db::update('accounts', $data, 'id = ?', [$existing['id']]);
             $this->stats['accounts']['updated']++;
+            if ($rec['code'] === null || $rec['code'] !== $existing['code']) {
+                $this->issue('Cariler', $no, $existing['code'], 'fixed', 'Cari Kodu', (string) ($rec['code'] ?? ''), $existing['code'],
+                    'Kod boş/çakışıyordu; önceki aktarımda verilen kod korundu.');
+            }
             return (int) $existing['id'];
         }
         $code = $rec['code'];
@@ -524,11 +528,14 @@ final class LegacyImporter
                 'is_active' => $rec['active'],
                 'legacy_row' => $no,
             ];
-            $existing = Db::one('SELECT id, avg_cost FROM products WHERE legacy_key = ?', [$rec['legacy_key']]);
+            $existing = Db::one('SELECT id, code, avg_cost FROM products WHERE legacy_key = ?', [$rec['legacy_key']]);
             if ($existing) {
                 Db::update('products', $data, 'id = ?', [$existing['id']]);
                 $pid = (int) $existing['id'];
                 $this->stats['products']['updated']++;
+                if (!$rec['code']) {
+                    $this->issue('Ürünler', $no, $existing['code'], 'fixed', 'Stok Kodu', '', $existing['code'], 'Stok kodu boş/çakışıyordu; önceki aktarımda verilen kod korundu.');
+                }
             } else {
                 $code = $rec['code'] ?? $nextCode($rec['prefix']);
                 if (!$rec['code']) {

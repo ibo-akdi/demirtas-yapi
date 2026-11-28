@@ -1,7 +1,7 @@
 # Veri Aktarım Raporu
 
 - Kaynak dosya: `demirtas_eski_kayitlar.xlsx` (SHA-256 `3b98024832c7d2e1…`)
-- Çalıştırma: #1, 2026-11-28 14:09:17
+- Çalıştırma: #1, 2026-11-28 14:23:02
 - Açılış tarihi: 31.12.2025 (Excel notu: "Bakiyeler 31.12.2025 itibarıyladır")
 
 ## Özet
@@ -11,6 +11,8 @@
 | Cariler | 312 | 295 | 0 | 17 | 0 |
 | Ürünler | 498 | 498 | 0 | – | 0 |
 
+> Satır olarak aktarılamayan kayıt: **0**. Değeri aktarılamayan alan: **3** (kayıt aktarıldı, ilgili alan boş/0 bırakıldı — aşağıda "Aktarılamadı" olarak listelenir).
+> Birleştirilen: aynı VKN'li mükerrer kayıtlar ana karta bağlandı; bakiyeleri ayrı açılış hareketi olarak korundu.
 > İkinci çalıştırmada "Yeni eklenen" 0 olur, kayıtlar güncellenir (tekrar çalıştırılabilir aktarım).
 
 ## Bakiye mutabakatı (Excel toplamı = sistem toplamı)

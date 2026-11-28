@@ -64,6 +64,9 @@ final class ImportReport
         $md .= "## Özet\n\n| | Okunan satır | Yeni eklenen | Güncellenen | Birleştirilen | Aktarılamayan |\n|---|---:|---:|---:|---:|---:|\n";
         $md .= "| Cariler | {$s['accounts']['read']} | {$s['accounts']['inserted']} | {$s['accounts']['updated']} | {$s['accounts']['merged']} | {$s['accounts']['rejected']} |\n";
         $md .= "| Ürünler | {$s['products']['read']} | {$s['products']['inserted']} | {$s['products']['updated']} | – | {$s['products']['rejected']} |\n\n";
+        $rej = (int) ($s['issue_counts']['Cariler']['rejected'] ?? 0) + (int) ($s['issue_counts']['Ürünler']['rejected'] ?? 0);
+        $md .= "> Satır olarak aktarılamayan kayıt: **" . ($s['accounts']['rejected'] + $s['products']['rejected']) . "**. Değeri aktarılamayan alan: **$rej** (kayıt aktarıldı, ilgili alan boş/0 bırakıldı — aşağıda \"Aktarılamadı\" olarak listelenir).\n";
+        $md .= "> Birleştirilen: aynı VKN'li mükerrer kayıtlar ana karta bağlandı; bakiyeleri ayrı açılış hareketi olarak korundu.\n";
         $md .= "> İkinci çalıştırmada \"Yeni eklenen\" 0 olur, kayıtlar güncellenir (tekrar çalıştırılabilir aktarım).\n\n";
 
         $md .= "## Bakiye mutabakatı (Excel toplamı = sistem toplamı)\n\n| Döviz | Excel borç | Sistem borç | Excel alacak | Sistem alacak | Sonuç |\n|---|---:|---:|---:|---:|---|\n";
