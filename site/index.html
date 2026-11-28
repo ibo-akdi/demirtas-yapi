@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yapı Market Programı – Cari, Stok, Saha Satış | Harç</title>
+<meta name="description" content="Yapı market ve hırdavat toptancıları için ön muhasebe: torba-kg-ton stok, çek ve risk limiti, internetsiz saha satış, e-Fatura. Sivas'ta ücretsiz demo ve Excel aktarımı.">
+<meta name="keywords" content="yapı market programı, hırdavat programı, nalbur programı, inşaat malzemesi stok programı, toptancı cari takip programı, saha satış uygulaması, çek takip programı, Sivas muhasebe programı">
+<link rel="canonical" href="https://ibo-akdi.github.io/demirtas-yapi/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Harç – Yapı market ve hırdavat toptancıları için ön muhasebe">
+<meta property="og:description" content="Torba, ton, çek ve saha satışı tek ekranda. Eski Excel'iniz raporuyla aktarılır.">
+<meta property="og:image" content="https://ibo-akdi.github.io/demirtas-yapi/assets/dashboard.jpg">
+<meta property="og:url" content="https://ibo-akdi.github.io/demirtas-yapi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Yapılandırılmış veri: ürün, fiyatlar, firma, SSS -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"Harç","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android",
+  "description":"Yapı market ve hırdavat toptancıları için ön muhasebe, stok ve saha satış yazılımı.",
+  "offers":[
+   {"@type":"Offer","name":"Tezgâh","price":"1490","priceCurrency":"TRY","description":"Aylık, KDV hariç"},
+   {"@type":"Offer","name":"Toptancı","price":"2990","priceCurrency":"TRY","description":"Aylık, KDV hariç"},
+   {"@type":"Offer","name":"Bölge","price":"5490","priceCurrency":"TRY","description":"Aylık, KDV hariç"}],
+  "featureList":["Torba-kg-ton birim dönüşümü","İki ve daha fazla depo","Risk limiti ve patron onayı","Çek ve vade takibi","İnternetsiz saha satış","e-Fatura UBL-TR","Patron paneli","Yapay zekâ asistanı"]},
+ {"@type":"Organization","name":"Harç Yazılım","url":"https://ibo-akdi.github.io/demirtas-yapi/","areaServed":["Sivas","Tokat","Yozgat","Kayseri","Malatya","Erzincan"]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Eski Excel kayıtlarımı aktarabilir misiniz?","acceptedAnswer":{"@type":"Answer","text":"Evet. Cari ve ürün listenizi aktarırız; düzelttiğimiz veya aktaramadığımız her satırı gerekçesiyle raporlarız ve Excel toplamının sistem toplamıyla tuttuğunu gösteririz."}},
+  {"@type":"Question","name":"Satışçılar internet yokken sipariş girebilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Android uygulaması siparişi telefonda saklar, bağlantı gelince gönderir ve aynı sipariş iki kez oluşmaz."}},
+  {"@type":"Question","name":"Çimento torba, demir ton ve kg ile çalışıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Evet. Demiri tonla alıp kg ile satabilir, çimentoyu torba veya kg olarak satabilirsiniz; stok otomatik çevrilir."}},
+  {"@type":"Question","name":"e-Fatura destekleniyor mu?","acceptedAnswer":{"@type":"Answer","text":"Faturalar GİB UBL-TR 1.2 formatında üretilir ve entegratörünüze iletilir."}}]}
+]}
+</script>
+
+<!-- Ölçüm: GA4 + Meta Pixel yalnızca çerez onayından SONRA yüklenir (KVKK). Kimlikleri değiştirin. -->
+<script>
+  window.HARC = { ga4: 'G-XXXXXXXXXX', pixel: '000000000000000' };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  function loadTracking() {
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + HARC.ga4; document.head.appendChild(s);
+    gtag('js', new Date()); gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    gtag('config', HARC.ga4);
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', HARC.pixel); fbq('track', 'PageView');
+  }
+  function track(name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+    try { if (window.fbq) { if (name === 'generate_lead') fbq('track', 'Lead', params); else if (name === 'view_pricing') fbq('track', 'ViewContent', { content_name: 'fiyatlar' }); } } catch (e) {}
+  }
+</script>
+
+<style>
+:root{--brand:#c2410c;--brand2:#9a3412;--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--bg:#fafaf9;--soft:#fff7ed;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:var(--brand)}img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.logo span{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-weight:500;font-size:15px}
+.btn{display:inline-block;background:var(--brand);color:#fff!important;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:#fff;color:var(--ink)!important;border:1px solid var(--line)}
+.hero{background:linear-gradient(180deg,var(--soft),#fff);padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);margin:0 0 24px}
+.hero .shot{border-radius:14px;box-shadow:0 20px 50px rgba(28,25,23,.18);border:1px solid var(--line)}
+.badges{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
+.badges b{color:var(--ink)}
+section{padding:64px 0}section h2{font-size:32px;margin:0 0 10px;letter-spacing:-.01em}section p.sub{color:var(--muted);margin:0 0 32px;font-size:17px}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.pain h3{margin:0 0 6px;font-size:17px}.pain p{margin:0;color:var(--muted)}
+.pain .fix{margin-top:10px;color:var(--ok);font-weight:600;font-size:14px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
+.feature.rev .txt{order:2}
+.feature h3{font-size:24px;margin:0 0 10px}.feature ul{padding-left:18px;color:var(--muted)}.feature li{margin:6px 0}
+.feature img{border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.phones{display:flex;gap:16px;justify-content:center}.phones img{width:46%;border-radius:22px;border:6px solid #1c1917}
+.bg{background:var(--bg)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;display:flex;flex-direction:column}
+.price.pop{border:2px solid var(--brand);position:relative}.price.pop:before{content:"En çok tercih edilen";position:absolute;top:-12px;left:20px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.price h3{margin:0}.price .amt{font-size:36px;font-weight:800;margin:10px 0 0}.price .amt small{font-size:15px;color:var(--muted);font-weight:500}
+.price .yr{color:var(--muted);font-size:14px;margin-bottom:14px}.price ul{padding-left:18px;margin:0 0 20px;flex:1}.price li{margin:6px 0}
+.compare{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}.compare th,.compare td{border-bottom:1px solid var(--line);padding:10px;text-align:left}.compare td:not(:first-child){text-align:center}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.demo{background:var(--ink);color:#fff}.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.demo p{color:#d6d3d1}.demo form{background:#fff;color:var(--ink);border-radius:16px;padding:24px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 4px;color:var(--muted)}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d6d3d1;border-radius:9px;font:inherit;margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp{position:absolute;left:-9999px}
+.ok{background:#ecfdf3;color:var(--ok);padding:12px;border-radius:9px;font-weight:600}
+.err{background:#fef2f2;color:#b91c1c;padding:12px;border-radius:9px}
+footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+#consent{position:fixed;bottom:16px;left:16px;right:16px;max-width:560px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.15);border-radius:14px;padding:16px;z-index:50;display:none}
+#consent p{margin:0 0 10px;font-size:14px}
+@media(max-width:860px){.hero .wrap,.feature,.demo .wrap{grid-template-columns:1fr}.feature.rev .txt{order:0}.pains,.prices{grid-template-columns:1fr}.hero h1{font-size:34px}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><span>H</span>Harç</a>
+  <nav><a href="#ozellikler">Özellikler</a><a href="#saha">Saha satış</a><a href="#fiyatlar">Fiyatlar</a><a href="#sss">SSS</a><a class="btn" href="#demo" data-cta="nav">Ücretsiz demo</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Yapı market ve hırdavat toptancıları için ön muhasebe</h1>
+    <p class="lead">Torbayı, tonu, çeki ve sahadaki satışçınızı tek programda toplayın. Kimin borcunun geçtiğini, kasaya ne gireceğini her akşam tek ekranda görün.</p>
+    <a class="btn" href="#demo" data-cta="hero">Ücretsiz demo isteyin</a>
+    <a class="btn ghost" href="#ozellikler" style="margin-left:8px">Nasıl çalışır?</a>
+    <div class="badges"><span><b>Excel'iniz</b> raporuyla aktarılır</span><span><b>İnternetsiz</b> saha siparişi</span><span><b>e-Fatura</b> UBL-TR 1.2</span></div>
+  </div>
+  <img class="shot" src="assets/dashboard.jpg" alt="Harç patron paneli: günlük satış, tahsilat, vadesi geçen alacak ve 30 günlük nakit akışı" width="1600" height="1000">
+</div></section>
+
+<section><div class="wrap">
+  <h2>Toptancıların her gün yaşadığı 6 sorun</h2>
+  <p class="sub">Sivas'ta bir inşaat malzemesi toptancısının bize anlattıkları. Harç bunlar için yazıldı.</p>
+  <div class="pains">
+    <div class="pain"><h3>Cari Excel'de, kimin borcu geçti bilinmiyor</h3><p>Her müşterinin bakiyesi ayrı sekmede, vade takibi akılda.</p><div class="fix">→ Yaşlandırma raporu tek tıkla: 0–30, 31–60, 61–90, 90+ gün</div></div>
+    <div class="pain"><h3>WhatsApp'tan gelen sipariş kayboluyor</h3><p>Bazısı hiç girilmiyor, bazısı iki kez giriliyor.</p><div class="fix">→ Satışçı telefondan girer; aynı sipariş iki kez oluşamaz</div></div>
+    <div class="pain"><h3>Sistemdeki stok depoyla tutmuyor</h3><p>Torba ile satılan, tonla alınan malın hesabı karışıyor.</p><div class="fix">→ Torba↔kg, ton↔kg otomatik; her giriş-çıkış kayıtlı</div></div>
+    <div class="pain"><h3>Borcunu ödemeyen yine mal alıyor</h3><p>Risk limiti kağıt üzerinde kalıyor.</p><div class="fix">→ Limiti aşan sipariş patronun onayına düşer</div></div>
+    <div class="pain"><h3>Akşam "bugün ne oldu?" sorusunun cevabı yok</h3><p>Satış, tahsilat, gelecek ayın nakit durumu ayrı yerlerde.</p><div class="fix">→ Patron paneli + 30 günlük nakit akışı tahmini</div></div>
+    <div class="pain"><h3>Euro tedarikçinin kur farkı elle hesaplanıyor</h3><p>Fatura günü kuru, ödeme günü kuru, aradaki fark…</p><div class="fix">→ TCMB kuru otomatik; kur farkı raporu hazır</div></div>
+  </div>
+</div></section>
+
+<section id="ozellikler" class="bg"><div class="wrap">
+  <h2>Toptancının diliyle konuşan özellikler</h2>
+  <p class="sub">Genel ön muhasebe programlarının sizin yerinize düşünmediği detaylar.</p>
+  <div class="feature"><div class="txt"><h3>Sipariş → irsaliye → fatura → tahsilat</h3><ul>
+    <li>100 torbalık siparişin 60'ını bugün, 40'ını sonra sevk edin.</li><li>Satır iskontosu, fatura altı iskonto ve aynı faturada %20 / %10 / %1 KDV doğru hesaplanır.</li>
+    <li>Nakit, havale, kredi kartı ve çek; çekler vadesiyle izlenir, karşılıksız çıkarsa borç geri gelir.</li><li>Fatura GİB UBL-TR 1.2 formatında hazır.</li></ul></div>
+    <img src="assets/order_form.jpg" alt="Sipariş ekranı: torba ve ton birimleri, satır ve genel iskonto, risk kontrolü" loading="lazy"></div>
+  <div class="feature rev"><div class="txt"><h3>Risk limiti gerçekten çalışır</h3><ul>
+    <li>Risk = cari bakiye + faturalanmamış siparişler + vadesi gelmemiş çekler.</li><li>Limiti aşan veya konkordato ilan etmiş müşterinin siparişi patron onayına düşer, gerekçesi yazar.</li>
+    <li>Onaysız sipariş depodan çıkamaz.</li></ul></div>
+    <img src="assets/approvals.jpg" alt="Patron onayı bekleyen siparişler" loading="lazy"></div>
+  <div class="feature"><div class="txt"><h3>Patronun sorusunu yapay zekâ cevaplar</h3><ul>
+    <li>"Bu ay en çok borcu olan 5 müşteri kim?", "Geçen haftaya göre çimento satışı ne durumda?"</li><li>Asistan yalnızca okur; hiçbir kaydı silemez veya değiştiremez.</li></ul></div>
+    <img src="assets/assistant.jpg" alt="Yapay zekâ asistanı çimento satışını geçen haftayla karşılaştırıyor" loading="lazy"></div>
+  <div class="feature rev"><div class="txt"><h3>Eski Excel'iniz bir günde, raporuyla</h3><ul>
+    <li>Mükerrer cariler, bozuk VKN'ler, %18 kalmış KDV'ler, "KDV dahil" fiyatlar düzeltilir.</li><li>Düzeltilen veya aktarılamayan her satır gerekçesiyle listelenir.</li>
+    <li>Excel toplamı = sistem toplamı mutabakatı; aktarım tekrar çalıştırılabilir.</li></ul></div>
+    <img src="assets/import.jpg" alt="Veri aktarım raporu ve bakiye mutabakatı" loading="lazy"></div>
+</div></section>
+
+<section id="saha"><div class="wrap feature">
+  <div class="txt"><h2>Sahada internet yoksa da sipariş alın</h2>
+    <p class="sub">Şantiyede, köy yolunda, bodrum katta… Satışçı siparişi telefona kaydeder; bağlantı gelince kendiliğinden gönderilir.</p>
+    <ul><li>Müşterinin bakiyesi, riski ve kullanılabilir limiti telefonda.</li><li>Limit aşılacaksa satışçı önceden uyarılır.</li><li>Aynı sipariş iki kez gönderilse bile tek kayıt oluşur.</li><li>Android uygulaması (APK).</li></ul>
+    <a class="btn" href="#demo" data-cta="saha">Sahada deneyin</a></div>
+  <div class="phones"><img src="assets/mobile_customers.jpg" alt="Saha uygulaması müşteri listesi" loading="lazy"><img src="assets/mobile_orders.jpg" alt="Saha uygulaması gönderilen sipariş" loading="lazy"></div>
+</div></section>
+
+<section id="fiyatlar" class="bg"><div class="wrap">
+  <h2>Fiyatlar</h2><p class="sub">Aylık, KDV hariç. Yıllık ödemede 2 ay bizden. Kurulum ve Excel aktarımı tüm paketlerde ücretsiz.</p>
+  <div class="prices">
+    <div class="price"><h3>Tezgâh</h3><div class="amt">1.490 ₺<small>/ay</small></div><div class="yr">yıllık 14.900 ₺</div>
+      <ul><li>1 depo, 3 kullanıcı</li><li>Cari, stok, fatura, tahsilat, çek</li><li>Torba / kg / ton birimleri</li><li>e-Fatura XML</li><li>1 saha satış kullanıcısı</li></ul><a class="btn ghost" href="#demo" data-cta="price-tezgah">Demo iste</a></div>
+    <div class="price pop"><h3>Toptancı</h3><div class="amt">2.990 ₺<small>/ay</small></div><div class="yr">yıllık 29.900 ₺</div>
+      <ul><li>2 depo, 10 kullanıcı</li><li>4 saha satış kullanıcısı (internetsiz)</li><li>Risk limiti + patron onayı</li><li>Patron paneli, nakit akışı tahmini</li><li>Dövizli cari + TCMB kuru</li><li>Yapay zekâ asistanı</li></ul><a class="btn" href="#demo" data-cta="price-toptanci">Demo iste</a></div>
+    <div class="price"><h3>Bölge</h3><div class="amt">5.490 ₺<small>/ay</small></div><div class="yr">yıllık 54.900 ₺</div>
+      <ul><li>Sınırsız depo, 25 kullanıcı</li><li>12 saha satış kullanıcısı</li><li>Şubeler arası transfer</li><li>Öncelikli destek, yerinde eğitim (Sivas ve çevresi)</li></ul><a class="btn ghost" href="#demo" data-cta="price-bolge">Demo iste</a></div>
+  </div>
+  <table class="compare"><thead><tr><th></th><th>Harç</th><th>Genel ön muhasebe programları</th></tr></thead><tbody>
+    <tr><td>Torba ↔ kg, ton ↔ kg stok</td><td>✓</td><td>Kısıtlı / elle</td></tr>
+    <tr><td>Risk limiti aşımında patron onayı</td><td>✓</td><td>Genelde yok</td></tr>
+    <tr><td>İnternetsiz saha siparişi</td><td>✓</td><td>Genelde yok</td></tr>
+    <tr><td>Excel aktarımı + satır satır rapor</td><td>Ücretsiz</td><td>Kendiniz / ücretli</td></tr>
+    <tr><td>Sivas'ta yerinde kurulum</td><td>✓</td><td>Bayiye göre</td></tr></tbody></table>
+</div></section>
+
+<section id="sss"><div class="wrap faq">
+  <h2>Sık sorulan sorular</h2>
+  <details><summary>Eski Excel kayıtlarımı aktarabilir misiniz?</summary><p>Evet. Cari ve ürün listenizi aktarırız; düzelttiğimiz veya aktaramadığımız her satırı gerekçesiyle raporlarız ve Excel toplamının sistem toplamıyla tuttuğunu gösteririz.</p></details>
+  <details><summary>Satışçılar internet yokken sipariş girebilir mi?</summary><p>Evet. Android uygulaması siparişi telefonda saklar, bağlantı gelince gönderir; aynı sipariş iki kez oluşmaz.</p></details>
+  <details><summary>Çimento torba, demir ton ve kg ile çalışıyor mu?</summary><p>Evet. Demiri tonla alıp kg ile satabilir, çimentoyu torba veya kg olarak satabilirsiniz; stok otomatik çevrilir.</p></details>
+  <details><summary>e-Fatura destekleniyor mu?</summary><p>Faturalar GİB UBL-TR 1.2 formatında üretilir ve özel entegratörünüze iletilir.</p></details>
+  <details><summary>Muhasebecim kullanabilir mi?</summary><p>Evet; muhasebe rolü cari, fatura, tahsilat ve raporlara erişir. Satışçı yalnızca kendi müşterilerini görür.</p></details>
+  <details><summary>Sözleşme süresi var mı?</summary><p>Aylık pakette taahhüt yok. İlk 30 gün içinde memnun kalmazsanız ücret iadesi yapılır.</p></details>
+</div></section>
+
+<section id="demo" class="demo"><div class="wrap">
+  <div><h2>30 dakikalık ücretsiz demo</h2>
+    <p>Kendi Excel'inizden 10 müşteri ve 20 ürünü demo öncesi aktarıyoruz; sistemi kendi verinizle görüyorsunuz. Sivas merkezde yerinde, çevre illerde görüntülü.</p>
+    <p>☎ 0346 000 00 00 · ✉ merhaba@harc.app</p></div>
+  <form id="demo-form" data-api="https://demirtas.alwaysdata.net/api/public/demo-request" novalidate>
+    <div class="row2"><div><label for="f-ad">Ad soyad *</label><input id="f-ad" name="full_name" required autocomplete="name"></div>
+    <div><label for="f-firma">Firma *</label><input id="f-firma" name="company" required autocomplete="organization"></div></div>
+    <div class="row2"><div><label for="f-tel">Telefon *</label><input id="f-tel" name="phone" required type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></div>
+    <div><label for="f-il">İl</label><select id="f-il" name="city"><option>Sivas</option><option>Tokat</option><option>Yozgat</option><option>Kayseri</option><option>Malatya</option><option>Erzincan</option><option>Diğer</option></select></div></div>
+    <label for="f-mail">E-posta</label><input id="f-mail" name="email" type="email" autocomplete="email">
+    <label for="f-msg">Kaç depo, kaç satışçı?</label><textarea id="f-msg" name="message" rows="2"></textarea>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" required style="width:auto;margin-top:3px" id="f-kvkk"> <span><a href="gizlilik.html">Aydınlatma metnini</a> okudum; demo için benimle iletişime geçilmesini kabul ediyorum.</span></label>
+    <button class="btn" type="submit" style="width:100%">Demo talebi gönder</button>
+    <div id="form-msg" style="margin-top:12px"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Harç Yazılım · Sivas · <a href="gizlilik.html">KVKK aydınlatma metni</a> · Bu site bir aday projesidir; firma ve rakamlar örnektir.</div></footer>
+
+<div id="consent" role="dialog" aria-label="Çerez tercihi">
+  <p>Siteyi iyileştirmek ve reklamlarımızın işe yarayıp yaramadığını ölçmek için Google Analytics ve Meta Pixel çerezleri kullanmak istiyoruz.</p>
+  <button class="btn" id="c-yes">Kabul et</button> <button class="btn ghost" id="c-no">Reddet</button>
+</div>
+
+<script>
+(function () {
+  // ---- çerez onayı
+  var key = 'harc_consent', c = null;
+  try { c = localStorage.getItem(key); } catch (e) {}
+  var box = document.getElementById('consent');
+  if (c === 'yes') loadTracking(); else if (c !== 'no') box.style.display = 'block';
+  document.getElementById('c-yes').onclick = function () { try { localStorage.setItem(key, 'yes'); } catch (e) {} box.style.display = 'none'; loadTracking(); };
+  document.getElementById('c-no').onclick = function () { try { localStorage.setItem(key, 'no'); } catch (e) {} box.style.display = 'none'; };
+
+  // ---- UTM parametrelerini sakla (kampanya kaynağı demo talebine yazılır)
+  var q = new URLSearchParams(location.search), utm = {};
+  ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) { try { sessionStorage.setItem(k, q.get(k)); } catch (e) {} } try { utm[k] = sessionStorage.getItem(k) || ''; } catch (e) { utm[k] = q.get(k) || ''; } });
+
+  // ---- olaylar
+  document.querySelectorAll('[data-cta]').forEach(function (a) { a.addEventListener('click', function () { track('cta_click', { location: a.getAttribute('data-cta') }); }); });
+  var seen = false;
+  new IntersectionObserver(function (es) { if (!seen && es[0].isIntersecting) { seen = true; track('view_pricing'); } }).observe(document.getElementById('fiyatlar'));
+  var form = document.getElementById('demo-form'), started = false;
+  form.addEventListener('input', function () { if (!started) { started = true; track('form_start', { form: 'demo' }); } });
+
+  // ---- demo formu: başarıda dönüşüm (GA4 generate_lead + Meta Lead)
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('form-msg');
+    if (!form.checkValidity()) { msg.innerHTML = '<div class="err">Lütfen zorunlu alanları doldurun ve aydınlatma metnini onaylayın.</div>'; return; }
+    var data = Object.fromEntries(new FormData(form).entries());
+    Object.assign(data, utm);
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Gönderiliyor…';
+    fetch(form.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.j.error || 'Gönderilemedi');
+        track('generate_lead', { currency: 'TRY', value: 2990, form: 'demo', city: data.city });
+        form.innerHTML = '<div class="ok">Teşekkürler! En geç 1 iş günü içinde sizi arayıp demo saatini ayarlayacağız.</div>';
+      })
+      .catch(function (err) { msg.innerHTML = '<div class="err">' + err.message.replace(/[<>&]/g, '') + ' — dilerseniz 0346 000 00 00 numarasını arayın.</div>'; btn.disabled = false; btn.textContent = 'Demo talebi gönder'; });
+  });
+})();
+</script>
+</body>
+</html>

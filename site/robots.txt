@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ibo-akdi.github.io/demirtas-yapi/sitemap.xml
