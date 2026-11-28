@@ -17,8 +17,9 @@ use App\Core\ValidationException;
  *  5. Genel iskonto satırlara net₁ oranında dağıtılır; kuruş artıkları en büyük kalan yöntemiyle
  *     verilir → satır paylarının toplamı genel iskontoya kuruşu kuruşuna eşittir.
  *  6. Satır matrahı   = net₁ − genel iskonto payı
- *  7. Satır KDV       = yuvarla(matrah × KDV %)   (her satır kendi oranıyla; karışık oranlar desteklenir)
- *  8. KDV dökümü      = oran bazında Σmatrah ve ΣKDV ;  Ödenecek = Σmatrah + ΣKDV
+ *  7. KDV           = oran bazında yuvarla(Σmatrah × KDV %) — karışık oranlar ayrı ayrı hesaplanır
+ *  8. Satır KDV'si   = oran grubunun KDV'si satır matrahları oranında dağıtılır (Σsatır KDV = grup KDV)
+ *     Ödenecek = Σmatrah + ΣKDV.  (Satır satır yuvarlama 200,00 matrahta 39,99 KDV verebilirdi.)
  * Genel iskonto KDV'den ÖNCE düşülür (KDV Kanunu md. 25/a: iskontolar matraha dahil edilmez).
  */
 final class InvoiceCalculator
@@ -80,13 +81,26 @@ final class InvoiceCalculator
 
         $shares = self::allocate($general, array_column($out, 'net1'));
 
+        // KDV oran bazında matrah üzerinden bir kez yuvarlanır (matrah × oran), sonra satırlara dağıtılır.
+        // Böylece fatura üzerindeki "KDV %20 matrah 200,00 → 40,00" her zaman kendi içinde tutarlıdır.
+        $groupBase = [];
+        foreach ($out as $i => $r) {
+            $out[$i]['net'] = $r['net1'] - $shares[$i];
+            $groupBase[$r['vr']][$i] = $out[$i]['net'];
+        }
+        $lineVat = [];
+        foreach ($groupBase as $vr => $nets) {
+            $groupVat = Money::percent(array_sum($nets), $vr);
+            $lineVat += self::allocate($groupVat, $nets);
+        }
+
         $tot = ['gross' => 0, 'line_discount' => 0, 'general_discount' => $general, 'net' => 0, 'vat' => 0];
         $breakdown = [];
         $result = [];
         foreach ($out as $i => $r) {
             $share = $shares[$i];
-            $net = $r['net1'] - $share;
-            $vat = Money::percent($net, $r['vr']);
+            $net = $r['net'];
+            $vat = $lineVat[$i];
             $tot['gross'] += $r['gross'];
             $tot['line_discount'] += $r['disc'];
             $tot['net'] += $net;

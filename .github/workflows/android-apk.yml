@@ -1,0 +1,43 @@
+name: Android APK
+
+# mobile/ klasöründe değişiklik olunca veya elle tetiklenince APK derler ve
+# "Releases" altına yükler. Expo hesabı gerekmez (yerel Gradle derlemesi).
+on:
+  workflow_dispatch:
+  push:
+    paths: ['mobile/**', '.github/workflows/android-apk.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install --no-audit --no-fund
+      - run: npx expo prebuild --platform android --no-install
+      - name: Gradle assembleRelease
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon -x lint
+      - run: cp android/app/build/outputs/apk/release/app-release.apk ../demirtas-saha.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demirtas-saha-apk
+          path: demirtas-saha.apk
+      - name: Release'e yükle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Saha Satış APK #${{ github.run_number }}
+          files: demirtas-saha.apk
