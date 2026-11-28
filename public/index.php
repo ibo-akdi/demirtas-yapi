@@ -49,7 +49,8 @@ try {
         unset($_SESSION['old']['_csrf']);
         $back = $_SERVER['HTTP_REFERER'] ?? url('/');
         // açık yönlendirmeye karşı yalnızca aynı host
-        if (parse_url($back, PHP_URL_HOST) !== null && parse_url($back, PHP_URL_HOST) !== ($_SERVER['HTTP_HOST'] ?? '')) {
+        $selfHost = strtolower(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]);
+        if (parse_url($back, PHP_URL_HOST) !== null && strtolower((string) parse_url($back, PHP_URL_HOST)) !== $selfHost) {
             $back = url('/');
         }
         header('Location: ' . $back);
