@@ -15,3 +15,5 @@
 *.log
 .DS_Store
 .phpunit.result.cache
+/public/_expo/
+/public/m/

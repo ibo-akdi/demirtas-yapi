@@ -87,15 +87,17 @@
 
   function onProduct(tr) {
     const p = byKey.get(tr.querySelector('.p-input').value);
+    if (p && tr._product && tr._product.id === p.id) return; // aynı ürün: birim seçimini sıfırlama
     const unit = tr.querySelector('.unit');
     unit.innerHTML = '';
-    if (!p) { tr.querySelector('.pid').value = ''; return; }
+    if (!p) { tr.querySelector('.pid').value = ''; tr._product = null; return; }
     tr.querySelector('.pid').value = p.id;
     Object.keys(p.units).forEach((u) => { const o = document.createElement('option'); o.value = u; o.textContent = u; unit.appendChild(o); });
     const st = Object.values(p.stock || {}).reduce((a, b) => a + Number(b), 0);
     tr.querySelector('.stock').textContent = st.toLocaleString('tr-TR') + ' ' + p.base_unit;
+    tr._product = p;
     setPrice(tr, p);
-    unit.addEventListener('change', () => setPrice(tr, p));
+    if (!unit._bound) { unit.addEventListener('change', () => { if (tr._product) setPrice(tr, tr._product); schedule(); }); unit._bound = true; }
     schedule();
   }
   function setPrice(tr, p) {

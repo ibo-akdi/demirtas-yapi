@@ -63,7 +63,7 @@ export default function App() {
   syncRef.current = sync;
   useEffect(() => {
     const unsub = NetInfo.addEventListener((s) => {
-      const on = !!(s.isConnected && s.isInternetReachable !== false);
+      const on = !!s.isConnected; // erişilebilirlik testi (google ping) bazı ağlarda yanlış negatif verir
       setOnline((prev) => {
         if (on && !prev) syncRef.current(false);
         return on;
@@ -88,7 +88,7 @@ export default function App() {
             <Text style={s.hTitle}>Demirtaş Saha</Text>
             <Text style={s.hSub}>{session.user.name} · {online ? 'Çevrimiçi' : 'ÇEVRİMDIŞI'}{pending ? ' · ' + pending + ' bekleyen' : ''}</Text>
           </View>
-          <Pressable style={[s.syncBtn, !online && { opacity: 0.5 }]} disabled={!online || busy} onPress={() => sync(true)}>
+          <Pressable style={[s.syncBtn, !online && { opacity: 0.7 }]} disabled={busy} onPress={() => sync(true)}>
             {busy ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700' }}>Eşitle</Text>}
           </Pressable>
         </View>
