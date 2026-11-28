@@ -1,0 +1,17 @@
+/vendor/
+/.env
+/storage/logs/*
+/storage/cache/*
+/storage/exports/*
+/storage/uploads/*
+!/storage/**/.gitkeep
+/lib/tfpdf/font/unifont/*.mtx.php
+/lib/tfpdf/font/unifont/*.cw.dat
+/lib/tfpdf/font/unifont/*.cw127.php
+/mobile/node_modules/
+/mobile/.expo/
+/mobile/android/
+/mobile/ios/
+*.log
+.DS_Store
+.phpunit.result.cache
