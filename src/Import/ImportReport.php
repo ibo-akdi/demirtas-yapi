@@ -45,9 +45,9 @@ final class ImportReport
     {
         $out = fopen('php://temp', 'w+');
         fwrite($out, "\xEF\xBB\xBF"); // Excel için UTF-8 BOM
-        fputcsv($out, ['Sayfa', 'Excel Satır', 'Kod', 'Durum', 'Alan', 'Eski Değer', 'Yeni Değer', 'Gerekçe'], ';');
+        fputcsv($out, ['Sayfa', 'Excel Satır', 'Kod', 'Durum', 'Alan', 'Eski Değer', 'Yeni Değer', 'Gerekçe'], ';', '"', '');
         foreach (self::issues($runId) as $i) {
-            fputcsv($out, [$i['sheet'], $i['row_no'], $i['record_key'], self::SEV[$i['severity']], $i['field'], $i['original_value'], $i['new_value'], $i['message']], ';');
+            fputcsv($out, [$i['sheet'], $i['row_no'], $i['record_key'], self::SEV[$i['severity']], $i['field'], $i['original_value'], $i['new_value'], $i['message']], ';', '"', '');
         }
         rewind($out);
         return stream_get_contents($out);

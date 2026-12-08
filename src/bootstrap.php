@@ -37,6 +37,10 @@ set_error_handler(static function (int $severity, string $message, string $file,
     if (!(error_reporting() & $severity)) {
         return false;
     }
+    // PHP sürüm geçiş uyarıları (8.4+ deprecation) hesap hatası değildir: yalnızca log'a yaz
+    if ($severity === E_DEPRECATED || $severity === E_USER_DEPRECATED) {
+        return false;
+    }
     throw new ErrorException($message, 0, $severity, $file, $line);
 });
 
